@@ -1,5 +1,15 @@
 create extension if not exists pgcrypto;
-create type article_status as enum ('pending_review','published','rejected','archived');
+do $$
+begin
+  create type article_status as enum (
+    'pending_review',
+    'published',
+    'rejected',
+    'archived'
+  );
+exception
+  when duplicate_object then null;
+end $$;
 create table public.categories (id uuid primary key default gen_random_uuid(), slug text unique not null, name text not null, description text, parent_id uuid references public.categories(id), created_at timestamptz not null default now());
 create table public.news_sources (id uuid primary key default gen_random_uuid(), name text not null, feed_url text unique not null, website_url text, source_type text not null default 'rss', category_slug text, active boolean not null default true, last_success_at timestamptz, last_error text, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
 create table public.admin_users (id uuid primary key references auth.users(id) on delete cascade, display_name text not null, role text not null check(role in ('admin','editor','writer')), created_at timestamptz not null default now());
