@@ -1,4 +1,4 @@
-export type ArticleStatus = 'draft' | 'pending_review' | 'published' | 'rejected' | 'archived';
+export type ArticleStatus = 'pending_review' | 'published' | 'rejected' | 'archived';
 export type Article = {
   id: string; slug: string; original_headline: string; headline: string; summary: string;
   source_name: string; source_url: string; published_at: string | null; collected_at: string;

@@ -1,13 +1,6 @@
 -- Safely upgrades the publication taxonomy and editorial metadata.
 -- This migration is additive and preserves existing article rows.
 
-do $$
-begin
-  alter type article_status add value if not exists 'draft';
-exception
-  when duplicate_object then null;
-end $$;
-
 alter table public.articles
   add column if not exists body text not null default '',
   add column if not exists edited_at timestamptz,

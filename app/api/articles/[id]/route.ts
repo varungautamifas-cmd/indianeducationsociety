@@ -47,8 +47,6 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   if (publish) {
     update.status = 'published';
     if (!current.published_at) update.published_at = now;
-  } else if (current.status !== 'published') {
-    update.status = 'draft';
   }
   const { error: updateError } = await db.from('articles').update(update).eq('id', current.id);
   if (updateError) return NextResponse.json({ error: updateError.message }, { status: 500 });
