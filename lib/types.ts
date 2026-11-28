@@ -4,4 +4,5 @@ export type Article = {
   source_name: string; source_url: string; published_at: string | null; collected_at: string;
   category_slug: string; subcategory: string | null; tags: string[]; status: ArticleStatus;
   confidence: number | null; why_it_matters: string | null; created_at: string;
+edited_at?: string | null;
 };
