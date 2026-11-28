@@ -1,6 +1,6 @@
-# The Indian Education Society Co. — Education News Platform
+# The Education Society — Education News Platform
 
-An independent education news publication with a public newsroom, modular education categories, an editorial review queue, RSS ingestion, and AI-assisted article drafting. The temporary working name EduToday has been replaced with **The Indian Education Society Co.** throughout the application.
+An independent education news publication with a public newsroom, modular education categories, an editorial review queue, RSS ingestion, and AI-assisted article drafting. The publication name is **The Education Society** throughout the application.
 
 ## Current implementation
 

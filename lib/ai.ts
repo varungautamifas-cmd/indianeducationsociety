@@ -23,6 +23,8 @@ export async function createEditorialDraft(input: { title: string; description: 
   const raw = response.choices[0]?.message?.content;
   if (!raw) throw new Error('AI returned an empty response.');
   const parsed = DraftSchema.parse(JSON.parse(raw));
-  if (!categories.some(c => c.slug === parsed.category_slug)) parsed.category_slug = 'global-education';
+  if (!categories.some(c => c.slug === parsed.category_slug) || parsed.category_slug === 'top-stories') parsed.category_slug = 'indian-education';
+  const allowedSubcategories = ['usa','europe','asia','australia','new-zealand'];
+  if (parsed.category_slug !== 'study-abroad' || !parsed.subcategory || !allowedSubcategories.includes(parsed.subcategory)) parsed.subcategory = null;
   return parsed;
 }

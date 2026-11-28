@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminDb } from '@/lib/supabase';
 import { isEditorRequest } from '@/lib/editor-session';
+import { revalidatePath } from 'next/cache';
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
   if (!isEditorRequest(req)) return NextResponse.json({ error: 'Please sign in to the editor.' }, { status: 401 });
@@ -13,5 +14,9 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   const now = new Date().toISOString();
   const { error: updateError } = await db.from('articles').update({ status: 'published', published_at: now, edited_at: now, updated_at: now }).eq('id', article.id);
   if (updateError) return NextResponse.json({ error: updateError.message }, { status: 500 });
+  revalidatePath('/');
+  revalidatePath(`/article/${article.slug}`);
+  revalidatePath(`/category/${article.category_slug}`);
+  if (article.subcategory) revalidatePath(`/category/study-abroad/${article.subcategory}`);
   return NextResponse.json({ ok: true });
 }
