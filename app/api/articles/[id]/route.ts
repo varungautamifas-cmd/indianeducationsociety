@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAdminDb } from '@/lib/supabase';
 import { isEditorRequest } from '@/lib/editor-session';
 import { revalidatePath } from 'next/cache';
+import { categories, studyAbroadSubcategories } from '@/lib/categories';
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
   if (!isEditorRequest(req)) return NextResponse.json({ error: 'Please sign in to the editor.' }, { status: 401 });
@@ -22,10 +23,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   const noindex = input.noindex === true;
   if (!headline || !summary || !body || !category_slug) return NextResponse.json({ error: 'Headline, summary, article body and category are required.' }, { status: 400 });
   if (headline.length > 220 || summary.length > 800 || body.length > 50000) return NextResponse.json({ error: 'Some text is longer than allowed.' }, { status: 400 });
-  const allowedCategories = ['indian-education','ed-tech','study-abroad','career','research','scholarships'];
-  const allowedSubcategories = ['usa','europe','asia','australia','new-zealand'];
-  if (!allowedCategories.includes(category_slug)) return NextResponse.json({ error: 'Invalid category.' }, { status: 400 });
-  if (subcategory && !allowedSubcategories.includes(subcategory)) return NextResponse.json({ error: 'Invalid Study Abroad subcategory.' }, { status: 400 });
+  if (!categories.some(category => category.slug === category_slug)) return NextResponse.json({ error: 'Invalid category.' }, { status: 400 });
+  if (subcategory && !studyAbroadSubcategories.some(category => category.slug === subcategory)) return NextResponse.json({ error: 'Invalid Study Abroad subcategory.' }, { status: 400 });
 
   const db = getAdminDb();
   const { data: current, error: readError } = await db.from('articles').select('*').eq('id', params.id).maybeSingle();

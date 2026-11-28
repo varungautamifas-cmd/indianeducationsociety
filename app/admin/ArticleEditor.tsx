@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { categories, studyAbroadSubcategories } from '@/lib/categories';
 
 type Article = {
   id: string; slug: string; original_headline: string; headline: string; summary: string; body: string;
@@ -9,12 +10,6 @@ type Article = {
   status: 'pending_review' | 'published'; seo_title: string | null; meta_description: string | null;
   top_story: boolean; author_name: string | null; image_url: string | null; noindex: boolean;
 };
-
-const categories = [
-  ['indian-education','Indian Education'], ['ed-tech','Ed-Tech'], ['study-abroad','Study Abroad'],
-  ['career','Career'], ['research','Research'], ['scholarships','Scholarships']
-] as const;
-const subcategories = [['usa','USA'],['europe','Europe'],['asia','Asia'],['australia','Australia'],['new-zealand','New Zealand']] as const;
 
 export default function ArticleEditor() {
   const [signedIn, setSignedIn] = useState(false);
@@ -82,7 +77,7 @@ export default function ArticleEditor() {
         <label>Headline<input value={form.headline} onChange={e=>setForm({...form,headline:e.target.value})} maxLength={220}/></label>
         <label>Short summary<textarea value={form.summary} onChange={e=>setForm({...form,summary:e.target.value})} rows={3} maxLength={800}/></label>
         <label>Original editorial article<textarea className="body-editor" value={form.body} onChange={e=>setForm({...form,body:e.target.value})} rows={16}/></label>
-        <div className="editor-two-col"><label>Category<select value={form.category_slug} onChange={e=>setForm({...form,category_slug:e.target.value,subcategory:''})}>{categories.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>{form.category_slug==='study-abroad'&&<label>Study Abroad subcategory<select value={form.subcategory} onChange={e=>setForm({...form,subcategory:e.target.value})}><option value="">Select destination</option>{subcategories.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}</div>
+        <div className="editor-two-col"><label>Category<select value={form.category_slug} onChange={e=>setForm({...form,category_slug:e.target.value,subcategory:''})}>{categories.map(category=><option key={category.slug} value={category.slug}>{category.name}</option>)}</select></label>{form.category_slug==='study-abroad'&&<label>Study Abroad subcategory<select value={form.subcategory} onChange={e=>setForm({...form,subcategory:e.target.value})}><option value="">Select destination</option>{studyAbroadSubcategories.map(subcategory=><option key={subcategory.slug} value={subcategory.slug}>{subcategory.name}</option>)}</select></label>}</div>
         <label>Tags (comma separated)<input value={form.tags} onChange={e=>setForm({...form,tags:e.target.value})}/></label>
         <label>Why it matters<textarea value={form.why_it_matters} onChange={e=>setForm({...form,why_it_matters:e.target.value})} rows={3}/></label>
         <label>SEO title (optional)<input value={form.seo_title} onChange={e=>setForm({...form,seo_title:e.target.value})} maxLength={180}/></label>
